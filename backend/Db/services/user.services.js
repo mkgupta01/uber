@@ -1,25 +1,28 @@
-const userModel = require('../../models/user.model')
+const userModel = require("../../models/user.model");
 
 module.exports.createUser = async ({
-    firstName, lastName, email, password
-})=>{
-    if(!firstName || !email || !password){
-        throw new Error("All fields are required")
-    }
+  firstname,
+  lastname,
+  email,
+  password,
+}) => {
+  if (!firstname || !email || !password) {
+    throw new Error("All fields are required");
+  }
 
-    const existingUser = await userModel.findOne({email})
-    if(existingUser){
-        throw new Error("User already exists")
-    }
+  const existingUser = await userModel.findOne({ email });
+  if (existingUser) {
+    throw new Error("User already exists");
+  }
 
-    const user = new userModel.create({
-        fullname : {
-            firstName, lastName 
-        },
-        email,
-        password 
-    })
+  const user = userModel.create({
+    fullname: {
+      firstname,
+      lastname,
+    },
+    email,
+    password,
+  });
 
-    return user;
-
-}
+  return user;
+};

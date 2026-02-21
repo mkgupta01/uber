@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken')
 
 const userSchema = new mongoose.Schema({
     fullname: {
-        firstName : {
+        firstname : {
             type : String,
             required: true,
             minLength : [3, 'First name required']
@@ -22,7 +22,7 @@ const userSchema = new mongoose.Schema({
         minLength: [5, "Email must be 5 characters"]
     },
     password:{
-        type:true,
+        type : String,
         required : true,
         minLength: [8, "Password must be 8 characters"],
         select : false
@@ -33,7 +33,7 @@ const userSchema = new mongoose.Schema({
 })
 
 userSchema.methods.generateAuthToken = function(){
-    const token = jwt.sign({_id : this._id}, process.env.JWT_TOKEN)
+    const token = jwt.sign({_id : this._id}, process.env.JWT_TOKEN, { expiresIn: '24h' })
     return token
 }
 
@@ -48,3 +48,4 @@ userSchema.statics.hashPassword =  async function (password) {
 
 const userModel = mongoose.model('User', userSchema)
 
+module.exports = userModel
